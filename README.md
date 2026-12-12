@@ -94,7 +94,7 @@ Os indicadores descritivos do site foram conferidos com o painel principal e a b
 
 ## Site
 
-[Acessar dashboard (após publicação)](https://gustavoalencar-ecg.github.io/KIBS-Econometria-Aplicada/)
+[Acessar dashboard](https://gustavoalencar-ecg.github.io/KIBS-Econometria-Aplicada/)
 
 Abra `docs/index.html` diretamente no navegador. Para publicar: GitHub Settings > Pages > Deploy from a branch > main > /docs.
 
