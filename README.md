@@ -1,109 +1,141 @@
-# KIBS em Alagoas | Econometria aplicada
+# KIBS em Alagoas | Econometria Aplicada
 
 **Determinantes do emprego formal nos serviços intensivos em conhecimento: uma análise dos municípios de Alagoas**
 
 Gustavo Galindo Alencar e José Bernardo Neto | Trabalho acadêmico de Econometria, 2026.
 
+[**Acessar site**](https://gustavoalencar-ecg.github.io/KIBS-Econometria-Aplicada/)
+
 ## Objetivo
 
-Analisar a evolução do emprego e dos estabelecimentos KIBS nos municípios de Alagoas entre 2012 e 2021, examinando associações com a estrutura produtiva por modelos estáticos de dados em painel. Adaptação regional de Giovanini, Araujo e Almeida (2026), não reprodução integral.
+Analisar a evolução do emprego e dos estabelecimentos nos serviços empresariais intensivos em conhecimento (*Knowledge-Intensive Business Services*, KIBS) nos municípios de Alagoas entre 2012 e 2021. O estudo investiga associações com a estrutura produtiva local por meio de modelos de dados em painel, em uma adaptação regional de Giovanini, Araujo e Almeida (2026).
 
-## Resultados
+## Dados e metodologia
 
-- 102 municípios, 1.020 observações no painel principal; 920 observações de 100 municípios nas extensões.
-- Vínculos KIBS: 7.638 (2012) e 11.902 (2021). Estabelecimentos: 2.114 e 4.332.
-- Maceió e Arapiraca concentram 76,13% dos vínculos em 2021.
-- O modelo within robusto inicial indica associação positiva do emprego nos demais setores; o emprego industrial não é significativo a 5%.
-- O HHI apresenta associação negativa no modelo ampliado de emprego, com cautela pela dependência transversal e possível componente mecânico. Não há inferência causal.
+- **Fonte:** RAIS/MTE, via Base dos Dados, com extração em SQL no Google BigQuery.
+- **Recorte:** 102 municípios de Alagoas, de 2012 a 2021.
+- **Delimitação setorial:** CNAE 2.0, divisões 61, 62, 63, 69, 70, 71, 72, 73 e 74.
+- **Métodos:** pooled OLS, efeitos fixos e aleatórios, testes de especificação e diagnóstico, erros-padrão robustos agrupados por município.
+- **Ferramentas:** R, SQL, Google BigQuery e HTML.
 
-## Visualizações e tabelas
+## Análise descritiva
 
-### Gráficos originais
+1. Evolução do emprego formal KIBS.
+2. Participação dos KIBS no emprego formal.
+3. Municípios com emprego formal KIBS.
+4. Municípios com maior estoque de vínculos KIBS em 2021.
+5. Concentração setorial média do emprego formal (HHI).
+6. Composição dos vínculos KIBS por atividade econômica.
 
-![01 evolucao empregos kibs](Resultados/Gr%C3%A1ficos/01_evolucao_empregos_kibs.png)
+**Figura 1**
 
-![02 participacao kibs](Resultados/Gr%C3%A1ficos/02_participacao_kibs.png)
+![Figura 1](Resultados/Figuras_README/figura_01.png)
 
-![03 municipios com kibs](Resultados/Gr%C3%A1ficos/03_municipios_com_kibs.png)
+**Figura 2**
 
-![04 top20 empregos kibs 2021](Resultados/Gr%C3%A1ficos/04_top20_empregos_kibs_2021.png)
+![Figura 2](Resultados/Figuras_README/figura_02.png)
 
-![05 hhi setorial medio](Resultados/Gr%C3%A1ficos/05_hhi_setorial_medio.png)
+**Figura 3**
 
-![06 composicao atividades kibs](Resultados/Gr%C3%A1ficos/06_composicao_atividades_kibs.png)
+![Figura 3](Resultados/Figuras_README/figura_03.png)
 
-### Tabelas de resultados
+**Figura 4**
 
-Imagens de resultados selecionados, com valores formatados para leitura. Os controles anuais foram omitidos das imagens de coeficientes; os CSVs completos preservam os resultados originais.
+![Figura 4](Resultados/Figuras_README/figura_04.png)
 
-**Evolução anual do emprego KIBS**
+**Figura 5**
 
-![Evolução anual do emprego KIBS](Resultados/Imagens_Tabelas/02_evolucao_anual_kibs.png)
+![Figura 5](Resultados/Figuras_README/figura_05.png)
 
-[CSV completo](Resultados/Tabelas/02_evolucao_anual_kibs.csv)
+**Figura 6**
 
-**Diagnósticos do modelo inicial**
+![Figura 6](Resultados/Figuras_README/figura_06.png)
 
-![Diagnósticos do modelo inicial](Resultados/Imagens_Tabelas/08_testes_diagnosticos.png)
+## Resultados econométricos
 
-[CSV completo](Resultados/Tabelas/08_testes_diagnosticos.csv)
+As tabelas abaixo reproduzem os resultados reportados no artigo adaptado, com o arredondamento original.
 
-**Efeitos fixos: coeficientes robustos**
+### Tabela 5. Modelos estáticos preliminares para os empregos KIBS
 
-![Efeitos fixos: coeficientes robustos](Resultados/Imagens_Tabelas/09_coeficientes_robustos_ef.png)
+| Regressor | Pooled OLS | Efeitos fixos | Efeitos aleatórios |
+| --- | --- | --- | --- |
+| ln_industria | 0,0748*** | 0,0243 | 0,1279*** |
+| ln_outros | 1,2141*** | 0,2519*** | 0,7224*** |
+| R² reportado | 0,7305 | 0,2725 | 0,3872 |
+| Observações | 1.020 | 1.020 | 1.020 |
+| Controles anuais | Sim | Sim | Sim |
 
-[CSV completo](Resultados/Tabelas/09_coeficientes_robustos_ef.csv)
+`***` indica significância a 1%.
 
-**Modelo ampliado: empregos KIBS**
+### Tabela 6. Testes de especificação e diagnósticos
 
-![Modelo ampliado de emprego](Resultados/Imagens_Tabelas/emprego_ampliado_tabela8.png)
+| Teste | Estatística | Valor-p |
+| --- | --- | --- |
+| F para efeitos fixos | 15,572 | &lt; 0,001 |
+| LM de Breusch-Pagan | 1.143,821 | &lt; 0,001 |
+| Hausman | 148,347 | &lt; 0,001 |
+| Heterocedasticidade, pooled | 16,728 | 0,1162 |
+| Autocorrelação serial | 203,703 | &lt; 0,001 |
+| Dependência transversal, CD | 0,966 | 0,3338 |
 
-Valores transcritos da Tabela 8 do artigo adaptado, com arredondamento original.
+### Tabela 7. Efeitos fixos com erros-padrão robustos por município
 
-**Modelo ampliado: estabelecimentos KIBS**
+| Regressor | Coeficiente | Erro-padrão robusto | Valor-p |
+| --- | --- | --- | --- |
+| ln_industria | 0,0243 | 0,0414 | 0,5583 |
+| ln_outros | 0,2519 | 0,0747 | 0,0011 |
 
-![Modelo ampliado: estabelecimentos KIBS](Resultados/Imagens_Tabelas/10_modelo_estabelecimentos_kibs.png)
+### Tabela 8. Efeitos fixos ampliados para empregos e estabelecimentos KIBS
 
-[CSV completo](Resultados/Tabelas/10_modelo_estabelecimentos_kibs.csv)
+| Variável | Empregos: coef. (EP) | Empregos: p | Estabelecimentos: coef. (EP) | Estabelecimentos: p |
+| --- | --- | --- | --- | --- |
+| Emprego industrial (log1p) | 0,0460 (0,0978) | 0,6378 | n.a. | n.a. |
+| Estab. industriais (log1p) | n.a. | n.a. | 0,1303 (0,0670) | 0,0521 |
+| Emprego em outros setores (log1p) | 0,5512 (0,1191) | &lt; 0,001 | n.a. | n.a. |
+| Tamanho médio industrial (log1p) | -0,0837 (0,1239) | 0,4998 | -0,0114 (0,0235) | 0,6277 |
+| Emprego primário (log1p) | -0,0064 (0,0628) | 0,9190 | -0,0025 (0,0275) | 0,9285 |
+| HHI setorial | -1,6634 (0,5323) | 0,0018 | -0,2347 (0,1800) | 0,1925 |
+| Proporção com superior fora KIBS | -0,0781 (0,2352) | 0,7398 | -0,1092 (0,2046) | 0,5936 |
+| Observações / municípios | 920 / 100 | 920 / 100 | 920 / 100 | 920 / 100 |
+| R² within | 0,3290 | 0,3290 | 0,2816 | 0,2816 |
+| Controles anuais / efeitos municipais | Sim / Sim | Sim / Sim | Sim / Sim | Sim / Sim |
 
-**Diagnósticos dos modelos ampliados**
+### Tabela 9. Diagnósticos dos modelos ampliados
 
-![Diagnósticos dos modelos ampliados](Resultados/Imagens_Tabelas/11_diagnosticos_modelos_ampliados.png)
+| Teste | Empregos KIBS: estat. (valor-p) | Estabelecimentos KIBS: estat. (valor-p) |
+| --- | --- | --- |
+| F para efeitos fixos | 10,435 (p &lt; 0,001) | 20,654 (p &lt; 0,001) |
+| LM de Breusch-Pagan | 1.013,488 (p &lt; 0,001) | 1.294,365 (p &lt; 0,001) |
+| Hausman | 8,505 (p = 0,9019) | 173,287 (p &lt; 0,001) |
+| Heterocedasticidade no pooled | 60,319 (p &lt; 0,001) | 17,733 (p = 0,2192) |
+| Autocorrelação serial (BG) | 100,700 (p &lt; 0,001) | 70,141 (p &lt; 0,001) |
+| Dependência transversal (CD) | 2,321 (p = 0,0203) | -1,084 (p = 0,2784) |
 
-[CSV completo](Resultados/Tabelas/11_diagnosticos_modelos_ampliados.csv)
+## Principais resultados
 
-[Consultar todas as tabelas originais](Resultados/Tabelas/)
+- Os vínculos formais KIBS passaram de 7.638 em 2012 para 11.902 em 2021; os estabelecimentos passaram de 2.114 para 4.332.
+- Maceió e Arapiraca concentraram 76,13% dos vínculos KIBS em 2021.
+- No modelo inicial de efeitos fixos com erros-padrão robustos, o emprego nos demais setores apresentou associação positiva e significativa; o emprego industrial não foi significativo a 5%.
+- No modelo ampliado de empregos, o HHI apresentou associação negativa e significativa. A dependência transversal e a possível relação mecânica com a variável dependente exigem cautela na interpretação.
+- Os resultados representam associações estatísticas, não efeitos causais.
 
-## Estrutura
+## Estrutura do repositório
 
-- `Scripts/`: código R original completo e consultas SQL BigQuery.
-- `Resultados/Tabelas/`: CSVs exportados fornecidos pelos autores.
-- `Resultados/Gráficos/`: gráficos originais.
-- `docs/`: site estático, com indicadores agregados e resultados do artigo.
-- `Dados/Rais/`: diretório local para entradas; não versionado.
+- `Scripts/`: extração SQL, tratamento de dados, estimação e diagnósticos em R.
+- `Resultados/`: gráficos e tabelas exportadas.
+- `docs/`: site interativo com resultados agregados.
+- `Dados/`: diretório local de dados, não versionado.
 
-## Reprodução
+## Reprodução da análise
 
-Abra o arquivo `.Rproj` na raiz. Instale os pacotes `dplyr`, `tidyr`, `ggplot2`, `plm`, `lmtest` e `sandwich`. No BigQuery, consulte separadamente os blocos 01, 03 e 06 do SQL e salve respectivamente `base_2012_2021.csv`, `estabelecimentos_2012_2021.csv` e `escolaridade_2012_2021.csv` em `Dados/Rais/`. Revise os custos estimados antes de executar. Rode `source("Scripts/CODIGO_R_COMPLETO_KIBS.R")` na raiz. Os três CSVs de entrada foram recebidos e conferidos, mas não acompanham o pacote público. Copie-os do seu Dados.zip para Dados/Rais/. A execução integral em R não foi validada neste ambiente.
+Abra o projeto `.Rproj` no RStudio. Os scripts utilizam os pacotes `dplyr`, `tidyr`, `ggplot2`, `plm`, `lmtest` e `sandwich`. As consultas SQL disponíveis em `Scripts/` permitem obter as entradas da RAIS via BigQuery. Salve `base_2012_2021.csv`, `estabelecimentos_2012_2021.csv` e `escolaridade_2012_2021.csv` em `Dados/Rais/` e execute o script de análise completa na raiz do projeto. Consulte os custos estimados das consultas antes da execução.
 
-## Verificação técnica
+## Verificação e limitações
 
-O CSV do painel ampliado recebido contém 999 registros, em contraste com os 1.020 esperados antes do filtro de casos completos. A junção das três entradas e do painel principal recompõe 1.020 registros; a exclusão de TAM indefinido reproduz a dimensão amostral de 920 registros em 100 municípios. O arquivo CSV de 999 linhas não foi utilizado para substituir as estimativas do artigo. Recomenda-se regenerar o painel ampliado e comparar os resultados no RStudio. A execução integral em R permanece pendente.
-
-Os indicadores descritivos do site foram conferidos com o painel principal e a base de estabelecimentos, e os filtros, seletores e exportação CSV foram testados em Chromium.
-
-## Site
-
-[Acessar dashboard](https://gustavoalencar-ecg.github.io/KIBS-Econometria-Aplicada/)
-
-Abra `docs/index.html` diretamente no navegador. Para publicar: GitHub Settings > Pages > Deploy from a branch > main > /docs.
+O painel principal abrange 1.020 observações município-ano. A conferência do painel ampliado no RStudio confirmou 1.020 registros, 102 municípios e 100 observações com tamanho industrial indefinido. Após a exclusão dessas observações, a amostra dos modelos ampliados corresponde a 920 registros de 100 municípios, conforme o artigo. A conferência da dimensão amostral não equivale à reprodução independente de todos os coeficientes.
 
 ## Referência
 
-Giovanini, A.; Araujo, N. S.; Almeida, H. J. F. (2026). Determinantes dos empregos e estabelecimentos no setor de serviços de negócios intensivos em conhecimento para os municípios brasileiros. Revista de Economia Contemporânea, 30, e263006. https://doi.org/10.1590/19805527263006
+Giovanini, A.; Araujo, N. S.; Almeida, H. J. F. (2026). Determinantes dos empregos e estabelecimentos no setor de serviços de negócios intensivos em conhecimento para os municípios brasileiros. *Revista de Economia Contemporânea*, 30, e263006. [DOI: 10.1590/19805527263006](https://doi.org/10.1590/19805527263006).
 
-Fonte: RAIS/MTE via [Base dos Dados](https://basedosdados.org/dataset/3e7c4d58-96ba-448e-b053-d385a829ef00).
-
-Antes da publicação, confirmar autorização dos coautores e condições de divulgação dos dados e resultados. O artigo integral e os arquivos de sessão do R não foram incluídos.
-
-Nomes municipais: códigos IBGE consultados em https://www.data-br.com/codigo-ibge/al/ e conferidos com os 102 identificadores do painel.
+Fonte dos dados: RAIS/MTE via [Base dos Dados](https://basedosdados.org/dataset/3e7c4d58-96ba-448e-b053-d385a829ef00).
