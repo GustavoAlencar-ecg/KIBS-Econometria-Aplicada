@@ -1,0 +1,62 @@
+TESTES DOS MODELOS AMPLIADOS
+
+                modelo                         teste estatistica       valor_p  situacao observacao   decisao_5pct
+         Empregos KIBS         F: efeitos municipais   10.435011  1.669774e-91 Executado                Rejeita H0
+         Empregos KIBS        LM: efeitos aleatorios 1013.488215 2.101036e-222 Executado                Rejeita H0
+         Empregos KIBS                       Hausman    8.505396  9.019283e-01 Executado            Nao rejeita H0
+         Empregos KIBS Heterocedasticidade no pooled   60.319207  2.222525e-07 Executado                Rejeita H0
+         Empregos KIBS    Autocorrelacao serial (BG)  100.700196  1.070150e-23 Executado                Rejeita H0
+         Empregos KIBS  Dependencia transversal (CD)    2.320622  2.030726e-02 Executado                Rejeita H0
+ Estabelecimentos KIBS         F: efeitos municipais   20.654016 3.887967e-163 Executado                Rejeita H0
+ Estabelecimentos KIBS        LM: efeitos aleatorios 1294.365301 1.895496e-283 Executado                Rejeita H0
+ Estabelecimentos KIBS                       Hausman  173.286782  1.482893e-29 Executado                Rejeita H0
+ Estabelecimentos KIBS Heterocedasticidade no pooled   17.733129  2.192071e-01 Executado            Nao rejeita H0
+ Estabelecimentos KIBS    Autocorrelacao serial (BG)   70.140561  5.522565e-17 Executado                Rejeita H0
+ Estabelecimentos KIBS  Dependencia transversal (CD)   -1.084029  2.783520e-01 Executado            Nao rejeita H0
+
+EMPREGOS KIBS: COEFICIENTES COM ERROS ROBUSTOS
+
+t test of coefficients:
+
+                               Estimate Std. Error t value  Pr(>|t|)    
+ln_industria                  0.0460477  0.0977655  0.4710 0.6377670    
+ln_outros                     0.5511518  0.1190596  4.6292 4.278e-06 ***
+ln_tam                       -0.0836618  0.1239111 -0.6752 0.4997581    
+ln_primario                  -0.0063939  0.0628177 -0.1018 0.9189524    
+hhi_setorial                 -1.6634478  0.5323260 -3.1249 0.0018427 ** 
+proporcao_superior_fora_kibs -0.0781349  0.2352190 -0.3322 0.7398402    
+factor(ano)2013               0.2903239  0.0842540  3.4458 0.0005988 ***
+factor(ano)2014               0.2986307  0.0871804  3.4254 0.0006449 ***
+factor(ano)2015               0.2621540  0.0928681  2.8229 0.0048771 ** 
+factor(ano)2016               0.4306429  0.0801851  5.3706 1.028e-07 ***
+factor(ano)2017               0.5347499  0.0925846  5.7758 1.094e-08 ***
+factor(ano)2018               0.5923600  0.0989487  5.9865 3.227e-09 ***
+factor(ano)2019               0.7464323  0.1050576  7.1050 2.651e-12 ***
+factor(ano)2020               0.9421979  0.1115641  8.4453 < 2.2e-16 ***
+factor(ano)2021               1.1245885  0.1089740 10.3198 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+ESTABELECIMENTOS KIBS: COEFICIENTES COM ERROS ROBUSTOS
+
+t test of coefficients:
+
+                               Estimate Std. Error t value  Pr(>|t|)    
+ln_find                       0.1302516  0.0669582  1.9453 0.0520904 .  
+ln_tam                       -0.0114134  0.0235272 -0.4851 0.6277274    
+ln_primario                  -0.0024653  0.0274548 -0.0898 0.9284729    
+hhi_setorial                 -0.2347219  0.1799663 -1.3043 0.1925191    
+proporcao_superior_fora_kibs -0.1092181  0.2046021 -0.5338 0.5936220    
+factor(ano)2013               0.1891348  0.0531562  3.5581 0.0003954 ***
+factor(ano)2014               0.1877409  0.0518427  3.6214 0.0003114 ***
+factor(ano)2015               0.2032699  0.0516900  3.9325 9.131e-05 ***
+factor(ano)2016               0.2332357  0.0528830  4.4104 1.172e-05 ***
+factor(ano)2017               0.3139593  0.0613914  5.1141 3.942e-07 ***
+factor(ano)2018               0.3597713  0.0635351  5.6626 2.074e-08 ***
+factor(ano)2019               0.4076471  0.0670504  6.0797 1.857e-09 ***
+factor(ano)2020               0.5601182  0.0674001  8.3103 4.031e-16 ***
+factor(ano)2021               0.7164071  0.0684379 10.4680 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+

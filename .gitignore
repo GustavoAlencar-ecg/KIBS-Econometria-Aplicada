@@ -1,0 +1,23 @@
+# Arquivos locais do RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Bases de dados locais
+/Dados/
+/Dados.zip
+
+# Copias de seguranca
+/Resultados_backup*/
+/Scripts_backup*/
+/Dados - Copia*/
+
+# Objetos estatisticos locais
+*.rds
+*.RData

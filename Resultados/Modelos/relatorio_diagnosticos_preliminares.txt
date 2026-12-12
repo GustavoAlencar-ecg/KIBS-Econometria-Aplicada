@@ -1,0 +1,21 @@
+                         teste  estatistica       valor_p  situacao   decisao_5pct
+1             F: efeitos fixos   15.5724902 1.473984e-139 Executado     Rejeita H0
+2       LM: efeitos aleatorios 1143.8209982 9.881168e-251 Executado     Rejeita H0
+3                      Hausman  148.3471334  3.242531e-26 Executado     Rejeita H0
+4   Heterocedasticidade pooled   16.7277922  1.161893e-01 Executado Nao rejeita H0
+5        Autocorrelacao serial  203.7026167  2.725313e-38 Executado     Rejeita H0
+6 Dependencia transversal (CD)    0.9664731  3.338075e-01 Executado Nao rejeita H0
+
+COEFICIENTES EF COM ERROS ROBUSTOS (G-1)
+          variavel estimativa erro_padrao_robusto estatistica      valor_p
+1     ln_industria 0.02432458          0.04142071   0.5872565 5.583420e-01
+2        ln_outros 0.25190514          0.07473740   3.3705367 1.063790e-03
+3  factor(ano)2013 0.32584905          0.07819007   4.1673968 6.511711e-05
+4  factor(ano)2014 0.34487668          0.07768156   4.4396210 2.306390e-05
+5  factor(ano)2015 0.31147186          0.08426742   3.6962313 3.557832e-04
+6  factor(ano)2016 0.43917079          0.07406953   5.9291695 4.274363e-08
+7  factor(ano)2017 0.53886001          0.08664350   6.2192783 1.138083e-08
+8  factor(ano)2018 0.61020586          0.09191877   6.6385335 1.609814e-09
+9  factor(ano)2019 0.73691091          0.09581644   7.6908610 9.948826e-12
+10 factor(ano)2020 0.92939573          0.10270904   9.0488215 1.113872e-14
+11 factor(ano)2021 1.14043310          0.09901330  11.5179783 4.195943e-20

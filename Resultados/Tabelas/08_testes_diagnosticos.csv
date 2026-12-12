@@ -1,0 +1,7 @@
+"teste","estatistica","valor_p","situacao","decisao_5pct"
+"F: efeitos fixos",15.572490151696,1.47398446846718e-139,"Executado","Rejeita H0"
+"LM: efeitos aleatorios",1143.8209982157,9.88116753348077e-251,"Executado","Rejeita H0"
+"Hausman",148.347133421246,3.24253147364657e-26,"Executado","Rejeita H0"
+"Heterocedasticidade pooled",16.7277921725968,0.116189253823521,"Executado","Nao rejeita H0"
+"Autocorrelacao serial",203.702616723849,2.72531264092206e-38,"Executado","Rejeita H0"
+"Dependencia transversal (CD)",0.966473124452655,0.333807488834268,"Executado","Nao rejeita H0"
